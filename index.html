@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <title>The Spice Route - Restaurant & Recipes</title>
+
+    <style>
+        /* Default (Light Mode) Styling */
+        body {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            transition: background-color 0.3s, color 0.3s;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Dark Mode Class */
+        body.dark-mode {
+            background-color: #170f45;
+            color: #f6c6c6;
+        }
+
+        /* Right Side Toggle Button Styling */
+        .theme-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-btn {
+            padding: 10px 16px;
+            font-size: 14px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background-color: #242429;
+            color: #f8cccc;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+
+        /* Dark mode me button ka look adjust karne ke liye */
+        body.dark-mode .theme-btn {
+            background-color: #f9dbdb;
+            color: #28272a;
+        }
+
+        .theme-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- BASE RESET & TYPOGRAPHY --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f4f6f8;
+    color: #2c3e50;
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+/* --- HEADER SECTION --- */
+header {
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: #ffffff;
+    text-align: center;
+    padding: 50px 20px 35px 20px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 10px 20px rgba(255, 126, 95, 0.2);
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+header p {
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.95;
+}
+
+/* --- CONTAINER & CARD SECTIONS --- */
+main {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f5;
+}
+
+section h2 {
+    color: #d9534f;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+}
+
+section h3 {
+    color: #333333;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+/* --- SECTION 1: RECIPE SECTION (HTML TABLE TO FLEX) --- */
+/* (Agar aap layout table me rakhte hain tab bhi ye video & list look clean banata hai) */
+video {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    background: #fff8f6;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid #ff7e5f;
+    font-weight: 500;
+    color: #444;
+}
+
+/* --- SECTION 2: MENU CARD TABLE --- */
+table[border] {
+    border: none !important;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+th {
+    background-color: #ffb703 !important;
+    color: #222222;
+    font-size: 1rem;
+    padding: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0f0f0;
+    background-color: #ffffff;
+    color: #444444;
+}
+
+tbody tr:nth-child(even) td {
+    background-color: #fafafa;
+}
+
+tbody tr:hover td {
+    background-color: #fff9f5;
+}
+
+tfoot tr th {
+    background-color: #f8f9fa !important;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+/* --- SECTION 3: FEEDBACK FORM --- */
+form {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fafafa;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #ff7e5f;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 126, 95, 0.15);
+}
+
+label {
+    font-weight: 600;
+    color: #4a5568;
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+input[type="range"] {
+    accent-color: #ff7e5f;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+input[type="submit"] {
+    background: linear-gradient(135deg, #ff7e5f, #eb4d4b);
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(235, 77, 75, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(235, 77, 75, 0.4);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    padding: 25px;
+    border-top: 1fr solid #e2e8f0;
+}
+    </style>
+</head>
+
+<body>
+    <!-- Top-Right Corner Toggle Button -->
+    <div class="theme-toggle-container">
+        <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+    </div>
+
+    <!-- Aapka baaki ka pura page content yahan hoga -->
+
+
+
+    <script>
+        const toggleBtn = document.getElementById('themeToggle');
+
+        toggleBtn.addEventListener('click', () => {
+            // Body par 'dark-mode' class add/remove karega
+            document.body.classList.toggle('dark-mode');
+
+            // Button ka Text change karega
+            if (document.body.classList.contains('dark-mode')) {
+                toggleBtn.textContent = '☀️ Light Mode';
+            } else {
+                toggleBtn.textContent = '🌙 Dark Mode';
+            }
+        });
+    </script>
+    <!-- Semantic Header -->
+    <header align="center">
+        <h1>🍕 The Spice Route Café</h1>
+        <p><i>Swad jo hamesha yaad rahe | Estd. 2026</i></p>
+        <hr>
+    </header>
+
+    <main>
+        <!-- SECTION 1: Aaj ki Khaas Recipe (Media Use) -->
+        <section>
+            <h2 align="center">🍳 Chef's Special: Crispy Pizza Recipe</h2>
+
+            <table width="100%" cellpadding="10">
+                <tr>
+                    <!-- Left Column: Video aur Thumbnail -->
+                    <td width="50%" valign="top">
+                        <h3>Watch Recipe Video:</h3>
+                        <!-- Chapter 6: Video Tag internet url ke saath -->
+                        <video width="100%" controls
+                            poster="https://www.shutterstock.com/image-photo/closeup-hand-pulling-hot-pizza-260nw-2627517817.jpg">
+                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                            Aapka browser video support nahi karta.
+                        </video>
+                        <p><small>*Video dekh kar step-by-step follow karein.</small></p>
+                    </td>
+
+                    <!-- Right Column: Samagri (Lists) -->
+                    <td width="50%" valign="top">
+                        <h3>Zaruri Samagri (Ingredients):</h3>
+                        <ul>
+                            <li>Pizza Base - 1</li>
+                            <li>Mozzarella Cheese - 100g</li>
+                            <li>Pizza Sauce - 2 Chammach</li>
+                            <li>Shimla Mirch & Pyaz (Barik kate hue)</li>
+                            <li>Oregano aur Chili Flakes</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <br>
+        <hr><br>
+
+        <!-- SECTION 2: Restaurant Menu (Table Use) -->
+        <section>
+            <h2 align="center">📋 Hamara Menu Card</h2>
+            <p align="center">Niche diye gaye table mein hamare sabse zyada bikne wale items hain:</p>
+
+            <!-- Chapter 5: Advanced Table Border aur Padding ke saath -->
+            <table border="1" width="80%" align="center" cellpadding="12" cellspacing="0">
+                <thead>
+                    <tr bgcolor="#ffcc00">
+                        <th>Item Category</th>
+                        <th>Item Name</th>
+                        <th>Price (INR)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" align="center"><b>Fast Food</b></td>
+                        <td>Cheese Burst Pizza</td>
+                        <td>&#8377; 299</td> <!-- Indian Rupee Entity -->
+                    </tr>
+                    <tr>
+                        <td>Crispy Veg Burger</td>
+                        <td>&#8377; 99</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" align="center"><b>Drinks</b></td>
+                        <td>Cold Coffee with Ice Cream</td>
+                        <td>&#8377; 120</td>
+                    </tr>
+                    <tr>
+                        <td>Fresh Mint Mojito</td>
+                        <td>&#8377; 80</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr bgcolor="#f2f2f2">
+                        <th colspan="2" align="right">Minimum Order Value:</th>
+                        <th>&#8377; 150</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <br>
+        <hr><br>
+
+        <!-- SECTION 3: Feedback Form (Form Revision) -->
+        <section align="center">
+            <h3>💬 Hamare Liye Koi Sujhav?</h3>
+            <form>
+                <input type="text" placeholder="Aapka Naam" required> <br>
+                <input type="email" placeholder="Aapka Email">
+                <br><br>
+                <label>Message :</label><br>
+                <textarea name="message " rows="6" cols="50" required placeholder="please write a write message "
+                    align="center"></textarea> <br><br>
+                <label>Aapko hamara khana kaisa laga? (Rating):</label><br>
+                1 ⭐ <input type="range" min="1" max="5" step="1"> 5 ⭐
+                <br><br>
+                <input type="submit" value="Rating Submit Karein">
+            </form>
+        </section>
+    </main>
+
+    <br>
+    <hr>
+    <!-- Semantic Footer -->
+    <footer align="center">
+        <p>&copy; 2026 The Spice Route Cafe &bull; All Rights Reserved &reg;</p>
+    </footer>
+
+</body>
+
+</html>
